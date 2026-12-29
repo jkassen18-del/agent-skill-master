@@ -1,6 +1,6 @@
 ---
 name: core-prompt-engineering
-description: Write and debug prompts, system prompts and task specs for Claude, coding agents and subagents (goal, context, constraints, output contract, XML, examples, reasoning) and test them. Use when a task is ambiguous or multi-stage, briefing a subagent or coding agent, writing a system prompt, skill or CLAUDE.md rule, or when a prompt gives inconsistent or wrong output.
+description: Write and debug prompts, system prompts and task specs for ChatGPT, Codex, coding agents and subagents (goal, context, constraints, output contract, XML, examples, reasoning) and test them. Use when a task is ambiguous or multi-stage, briefing a subagent or coding agent, writing a system prompt, skill or AGENTS.md rule, or when a prompt gives inconsistent or wrong output.
 ---
 
 # Prompt Engineering
@@ -14,7 +14,7 @@ Turn intent into a specification an agent can execute without guessing, then pro
 4. **Define the output contract:** exact format (sections, JSON schema, file paths, diff), length, what to do when information is missing (ask, mark `UNKNOWN`, or proceed with stated assumptions).
 5. **Add examples** only if format or judgment is hard to describe: 2-5 diverse examples in `<example>` tags, covering edge cases, labelled as illustrative so they aren't copied verbatim.
 6. **Structure it:** long documents/data first in XML tags (`<document>`, `<logs>`, `<code>`), instructions and the question last. Consistent tag names, referred to by name ("using the rows in `<data>`").
-7. **Choose reasoning support:** for multi-step analysis, math or judgment calls, ask it to reason before answering (or enable extended thinking) and separate reasoning from the final answer (`<analysis>` then `<answer>`). Skip for simple extraction or formatting.
+7. **Choose reasoning support:** for multi-step analysis, math or judgment calls, ask it to reason before answering (or use a reasoning model at higher effort, where asking for step-by-step reasoning adds little) and separate reasoning from the final answer (`<analysis>` then `<answer>`). Skip for simple extraction or formatting.
 8. **For coding agents** add acceptance criteria, files, commands and gates (Rules). Templates in `references/templates.md`.
 9. **Test before trusting:** run the prompt on 5-20 representative inputs including edge and adversarial cases; read outputs, change one thing at a time. Read `references/evaluation.md` when building a test set, rubric or grader.
 

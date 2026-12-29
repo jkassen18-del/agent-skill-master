@@ -8,7 +8,7 @@ description: Stage and write Git commits to standard (Conventional Commits incl.
 Produce small, revertable commits with the right identity, honest messages and no secrets.
 
 ## Procedure
-1. **Read local rules first:** `CONTRIBUTING.md`, `CLAUDE.md`, `commitlint.config.*`, `.husky/`, `.pre-commit-config.yaml`, `lefthook.yml`. Repository rules override this skill.
+1. **Read local rules first:** `AGENTS.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `commitlint.config.*`, `.husky/`, `.pre-commit-config.yaml`, `lefthook.yml`. Repository rules override this skill.
 2. **Check branch:** `git branch --show-current`. On `main`, `master`, `develop` or a release branch, stop and branch first (naming in `review-pull-request`). Never commit to bot branches (`dependabot/*`, `renovate/*`, `release-please--*`, `changeset-release/*`).
 3. **Check identity:** `git config user.name; git config user.email` must be the user's. If unset or wrong, set per repo (`git config user.email ...`) or per command (`git -c user.name=... -c user.email=... commit`). Never invent one; ask.
 4. **Inspect:** `git status --short`, `git diff`, `git diff --staged`. Know every file before staging it.

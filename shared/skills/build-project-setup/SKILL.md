@@ -1,6 +1,6 @@
 ---
 name: build-project-setup
-description: Onboard a repo for AI coding assistants (lean CLAUDE.md/AGENTS.md with verified commands, conventions, gotchas) and scaffold new projects (lockfile, formatter, linter, tests, pre-commit, CI, .gitignore, .editorconfig, README) without overwriting files. Use when starting a project, onboarding Claude, or creating or trimming CLAUDE.md/AGENTS.md. Not for pipeline design (use `ship-ci-cd`).
+description: Onboard a repo for AI coding assistants (lean AGENTS.md with verified commands, conventions, gotchas) and scaffold new projects (lockfile, formatter, linter, tests, pre-commit, CI, .gitignore, .editorconfig, README) without overwriting files. Use when starting a project, onboarding Codex or another agent, or creating or trimming AGENTS.md. Not for pipeline design (use `ship-ci-cd`).
 ---
 
 # Project Setup
@@ -8,12 +8,12 @@ description: Onboard a repo for AI coding assistants (lean CLAUDE.md/AGENTS.md w
 Make a repository fast and safe to work in: verified commands, explicit conventions, and the minimum tooling that catches mistakes.
 
 ## Procedure
-1. **Inventory first.** `git status`, branch, and list existing: `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, `.claude/` (settings, rules, skills, agents), `.cursor/rules`, `.github/copilot-instructions.md`, `CONTRIBUTING.md`, `README`, `.editorconfig`, `.gitignore`, `.gitattributes`, lint/format/test configs, pre-commit config, CI workflows, lockfiles, version files (`.nvmrc`, `.python-version`, `.tool-versions`, `rust-toolchain.toml`, `global.json`). Existing files are inputs to merge, not to replace.
+1. **Inventory first.** `git status`, branch, and list existing: `AGENTS.md`, `AGENTS.override.md`, `.agents/skills/`, `.codex/`, `CLAUDE.md`, `.claude/`, `.cursor/rules`, `.github/copilot-instructions.md`, `CONTRIBUTING.md`, `README`, `.editorconfig`, `.gitignore`, `.gitattributes`, lint/format/test configs, pre-commit config, CI workflows, lockfiles, version files (`.nvmrc`, `.python-version`, `.tool-versions`, `rust-toolchain.toml`, `global.json`). Existing files are inputs to merge, not to replace.
 2. **Classify the job**: (a) onboarding an existing repo - go to 3; (b) new project - go to 7; (c) both.
 3. **Discover real commands** from manifests (`package.json` scripts, `Makefile`, `justfile`, `Taskfile.yml`, `pyproject.toml`, `tox.ini`, `noxfile.py`), CI workflows (the most trustworthy source: they actually run) and README. Identify install, build, run, test (all and single test), lint, format, typecheck, migrate, codegen.
 4. **Verify commands** by running the cheap, side-effect-free ones (lint, typecheck, single unit test, `--help`). Record the outcome. Never run deploy, migrate against a shared DB, publish or seed commands to verify them; mark them "not verified".
 5. **Collect what is non-obvious**: conventions that differ from the ecosystem default, generated files that must not be edited, required env vars (names only), services needed for tests, flaky areas, ordering rules (codegen before build), monorepo package boundaries, protected branches and commit format.
-6. **Write or update the instruction file** following Rules and `references/claude-md-template.md` (read it when creating or restructuring an instruction file). Show the proposed content or diff and get approval before overwriting an existing file.
+6. **Write or update the instruction file** following Rules and `references/agents-md-template.md` (read it when creating or restructuring an instruction file). Show the proposed content or diff and get approval before overwriting an existing file.
 7. **New project scaffolding** (only what the user asked for plus the essentials below). Read `references/toolchains.md` when choosing per-language tools and init commands. Essentials, in order:
    1. Pin the runtime version (version file and/or `engines`/`requires-python`/`go` directive).
    2. Package manager with a committed lockfile.
@@ -28,7 +28,7 @@ Make a repository fast and safe to work in: verified commands, explicit conventi
 9. **Report** with the Output template.
 
 ## Rules
-- Instruction files are loaded into every session: every line costs tokens on every task. Target under ~100 lines for a root `CLAUDE.md`; hard ceiling ~200. Move area-specific rules into subdirectory `CLAUDE.md` files or `.claude/rules/`; move procedures into skills; link to docs instead of copying them.
+- Instruction files are loaded into every session: every line costs tokens on every task. Target under ~100 lines for a root `AGENTS.md`; hard ceiling ~200. Move area-specific rules into subdirectory `AGENTS.md` files; move procedures into skills; link to docs instead of copying them.
 - Include only what changes behaviour and cannot be cheaply discovered from the code:
   | Include | Exclude |
   |---|---|
@@ -40,9 +40,9 @@ Make a repository fast and safe to work in: verified commands, explicit conventi
   | Safety rules (ask before X), commit/branch format | Aspirations that are not enforced |
 - Write rules as imperative, testable statements: "Run `pnpm test -- <file>` for a single test", not "Testing is important".
 - Mark unverified commands `(not verified)`; never invent commands, coverage numbers, architecture or deployment behaviour.
-- One source of truth across tools: if `AGENTS.md` already exists, keep shared content there and have `CLAUDE.md` import it (`@AGENTS.md`) plus Claude-specific notes, rather than duplicating. Do not create `AGENTS.md` unless other agents are used or the user asks.
-- Personal or machine-specific notes go in `CLAUDE.local.md` (gitignored), never in the shared file.
-- Permissions: put shared, safe allowlists (test, lint, read-only git) in `.claude/settings.json`; never allow destructive or deploy commands by default. Hooks only for deterministic checks that must always run (format on edit, block edits to generated files), opt-in and fast.
+- One source of truth across tools: keep shared content in `AGENTS.md`. If another tool needs its own file, make that file point to `AGENTS.md` instead of duplicating it.
+- Personal or machine-specific notes go in `~/.codex/AGENTS.md`, never in the shared file.
+- Permissions: keep sandboxing and command approval on; never pre-approve destructive or deploy commands. Hooks only for deterministic checks that must always run (format on edit, block edits to generated files), opt-in and fast.
 - Preserve existing conventions and tool choices. Changing formatter, linter, package manager or test framework is a separate, approved change.
 - Formatter and linter must not fight: disable lint style rules that the formatter owns.
 - Pin tool versions in config (dev dependencies, pre-commit `rev:`) so local, hook and CI results match.

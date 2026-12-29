@@ -1,6 +1,6 @@
 # Agent Skill Master
 
-31 Claude skills and 20 reference designs, one folder per area of development.
+31 agent skills for ChatGPT and Codex, and 20 reference designs, one folder per area of development.
 
 | Folder | Covers | Skills |
 |---|---|---|
@@ -13,23 +13,30 @@
 
 Each skill appears once. Skills point to each other by name, sometimes across folders, so install `shared` alongside any other section.
 
-## Install in Claude Code
+## Install
 
-Each folder is also a plugin. Run inside Claude Code:
+Each folder is a plugin: `frontend-skills`, `backend-skills`, `security-skills`, `github-skills`, `design-systems-skills`, `shared-skills`.
 
-```text
-/plugin marketplace add jkassen18-del/agent-skill-master
-/plugin install frontend-skills@agent-skill-master
+**Codex CLI**
+
+```bash
+codex plugin marketplace add jkassen18-del/agent-skill-master
+codex plugin add frontend-skills@agent-skill-master
 ```
 
-The plugins are `frontend-skills`, `backend-skills`, `security-skills`, `github-skills`, `design-systems-skills`, `shared-skills`.
+Then start a new session.
 
-Without plugins, copy individual skill folders into `.claude/skills/`. They must sit directly in that folder: Claude Code does not search section subfolders. `apply-brand-design` needs the `designs/` folder too, so install it as a plugin.
+**ChatGPT workspace.** An admin opens **Admin > Plugins > Add > Import marketplace** and enters this repository's URL. Members can then install the plugins.
+
+**One skill at a time.** On plans with skills enabled, zip a single skill folder and upload it under **Plugins > Skills > Add > Upload from your computer**. `apply-brand-design` needs the `designs/` folder as well, so install that one as a plugin.
+
+Call a skill with `@` in ChatGPT or `$` in Codex, for example `$build-frontend`. Codex can also pick one itself from its name.
 
 ## Sources
 
 - [jamal-gml/anthropica](https://github.com/jamal-gml/anthropica) at `38822fd` (MIT): every skill except the two below. The marketing skills `create-marketing-copy`, `create-seo-content` and `plan-campaign` are not included.
 - [jkassen18-del/enterprise-design-systems](https://github.com/jkassen18-del/enterprise-design-systems) at `bfb8460` (MIT): the designs, the token script and `engineering-workflow`. Fourteen designs originate from [sscargal/ClaudeDesignSystems](https://github.com/sscargal/ClaudeDesignSystems).
 - `apply-brand-design` is new.
+- `core-token-efficiency`, `core-prompt-engineering` and `build-project-setup` are adapted from their Claude versions to ChatGPT and Codex.
 
 Licence texts are in [LICENSES](./LICENSES/). Keep them with any copy.

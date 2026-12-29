@@ -3,16 +3,15 @@
 ## Where things go
 | Content | Location |
 |---|---|
-| Project-wide facts, commands, conventions, safety rules | root `CLAUDE.md` (or `AGENTS.md` imported by `CLAUDE.md`) |
-| Rules for one area (frontend, migrations, infra) | `<dir>/CLAUDE.md` (loaded when working there) or `.claude/rules/<topic>.md` |
-| Repeatable multi-step procedures (release, add endpoint) | `.claude/skills/<name>/SKILL.md` |
-| Personal preferences, local paths, sandbox URLs | `CLAUDE.local.md` (add to `.gitignore`) or user-level `~/.claude/CLAUDE.md` |
-| Shared tool permissions, hooks | `.claude/settings.json` (personal: `.claude/settings.local.json`, gitignored) |
-| Long reference docs | `docs/...`, linked or imported with `@docs/file.md` only if always needed |
+| Project-wide facts, commands, conventions, safety rules | root `AGENTS.md` |
+| Rules for one area (frontend, migrations, infra) | `<dir>/AGENTS.md` (loaded when the session starts in that directory or below it) |
+| Repeatable multi-step procedures (release, add endpoint) | `.agents/skills/<name>/SKILL.md` |
+| Personal preferences, local paths, sandbox URLs | user-level `~/.codex/AGENTS.md` |
+| Long reference docs | `docs/...`, linked with "read X when Y" |
 
-Imports (`@path/to/file`) load the whole file every session; prefer a plain link with "read X when Y" for situational material.
+Codex reads one file per directory: `AGENTS.override.md` if present, otherwise `AGENTS.md`. It joins them from the repo root down, so closer files come last and take priority. Loading stops at 32 KiB combined by default.
 
-## Root CLAUDE.md template
+## Root AGENTS.md template
 Delete any section that would be empty or generic. Keep it under ~100 lines.
 
 ```markdown
@@ -60,24 +59,12 @@ Delete any section that would be empty or generic. Keep it under ~100 lines.
 
 ## Trimming an existing bloated file
 1. Run the commands it lists; delete or fix the ones that fail.
-2. Delete lines Claude would follow anyway, and lines describing what the code already shows.
-3. Move area-specific sections to subdirectory files or rules; move procedures to skills.
+2. Delete lines an agent would follow anyway, and lines describing what the code already shows.
+3. Move area-specific sections to subdirectory files; move procedures to skills.
 4. Replace pasted docs with links.
 5. Present the before/after line count and the diff for approval.
 
-## AGENTS.md
-Cross-tool convention read by several coding agents. When the repo uses more than one agent tool:
-- Put shared content (commands, conventions, gotchas) in `AGENTS.md`.
-- Make `CLAUDE.md` a short file: `@AGENTS.md` plus Claude-specific notes (skills, hooks, settings).
-- Keep tool-specific rule folders minimal and pointing at the shared file.
-
-## settings.json starter (shared, safe)
-```json
-{
-  "permissions": {
-    "allow": ["Bash(npm run lint)", "Bash(npm test:*)", "Bash(git status)", "Bash(git diff:*)", "Bash(git log:*)"],
-    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
-  }
-}
-```
-Adjust commands to the project. Never add allow rules for deploy, publish, `rm -rf`, force push or production database access.
+## Other agent tools
+When the repo is also used with a tool that reads a different file:
+- Keep commands, conventions and gotchas in `AGENTS.md`.
+- Make the other file (for example `CLAUDE.md`) a short pointer to `AGENTS.md` plus notes only that tool needs.

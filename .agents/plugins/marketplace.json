@@ -1,0 +1,80 @@
+{
+  "name": "agent-skill-master",
+  "interface": {
+    "displayName": "Agent Skill Master"
+  },
+  "plugins": [
+    {
+      "name": "frontend-skills",
+      "source": {
+        "source": "local",
+        "path": "./frontend"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "backend-skills",
+      "source": {
+        "source": "local",
+        "path": "./backend"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "security-skills",
+      "source": {
+        "source": "local",
+        "path": "./security"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "github-skills",
+      "source": {
+        "source": "local",
+        "path": "./github"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "design-systems-skills",
+      "source": {
+        "source": "local",
+        "path": "./design-systems"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "shared-skills",
+      "source": {
+        "source": "local",
+        "path": "./shared"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

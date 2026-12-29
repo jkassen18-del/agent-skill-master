@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "shared-skills",
+  "version": "1.1.0",
+  "description": "Skills every section uses: planning, testing, documentation, prompts and project setup.",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Shared Skills",
+        "shortDescription": "Skills every section uses: planning, testing, documentation, prompts and project setup.",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

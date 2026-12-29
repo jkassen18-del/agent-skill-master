@@ -44,6 +44,6 @@ Known gaps: <...>
 ```
 
 ## Agent and skill checks
-- Skills/CLAUDE.md rules: test triggering (does the description make it load for the intended requests and not for unrelated ones?) and behaviour (does the agent follow the procedure on 3-5 realistic tasks?).
+- Skills/AGENTS.md rules: test triggering (does the description make it load for the intended requests and not for unrelated ones?) and behaviour (does the agent follow the procedure on 3-5 realistic tasks?).
 - Coding-agent prompts: the acceptance test is the repository's own test/lint/typecheck commands plus a human diff review.
 - Check for over-triggering after adding emphatic rules: a rule that fires where it shouldn't is a failure too.

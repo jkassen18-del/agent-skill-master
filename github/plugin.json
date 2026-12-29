@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "github-skills",
+  "version": "1.1.0",
+  "description": "Commits, pull requests, Actions, repository governance, CI/CD and releases.",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GitHub Skills",
+        "shortDescription": "Commits, pull requests, Actions, repository governance, CI/CD and releases.",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

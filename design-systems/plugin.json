@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "design-systems-skills",
+  "version": "1.1.0",
+  "description": "Building design systems, applying a reference design, and the 20 designs themselves.",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Design Systems Skills",
+        "shortDescription": "Building design systems, applying a reference design, and the 20 designs themselves.",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

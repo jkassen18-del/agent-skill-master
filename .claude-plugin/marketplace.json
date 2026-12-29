@@ -1,0 +1,38 @@
+{
+  "name": "agent-skill-master",
+  "owner": {
+    "name": "jkassen18-del"
+  },
+  "plugins": [
+    {
+      "name": "frontend-skills",
+      "source": "./frontend",
+      "description": "UI code, UX and accessibility review, technical SEO."
+    },
+    {
+      "name": "backend-skills",
+      "source": "./backend",
+      "description": "APIs, databases, architecture, infrastructure and running services."
+    },
+    {
+      "name": "security-skills",
+      "source": "./security",
+      "description": "Threat models, secure code review and supply-chain hardening."
+    },
+    {
+      "name": "github-skills",
+      "source": "./github",
+      "description": "Commits, pull requests, Actions, repository governance, CI/CD and releases."
+    },
+    {
+      "name": "design-systems-skills",
+      "source": "./design-systems",
+      "description": "Building design systems, applying a reference design, and the 20 designs themselves."
+    },
+    {
+      "name": "shared-skills",
+      "source": "./shared",
+      "description": "Skills every section uses: planning, testing, documentation, prompts and project setup."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "security-skills",
+  "version": "1.0.0",
+  "description": "Threat models, secure code review and supply-chain hardening.",
+  "license": "MIT"
+}
